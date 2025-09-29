@@ -63,13 +63,22 @@ app.patch('/jokes/:id', (req, res) => {
     jokeType: req.body.JokeType || existingjoke.jokeType,
   };
   const searchIndex = jokes.findIndex((joke) => joke.id === id);
+
   jokes[searchIndex] = replacementJoke;
   res.json(replacementJoke);
 });
 
 //7. DELETE Specific joke
-
+app.delete('/jokes/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  jokes = jokes.filter(joke => joke.id !== id);
+  res.send("joke has been deleted");
+});
 //8. DELETE All jokes
+app.delete('/jokes', (req, res) => {
+  jokes = [];
+  res.send("All jokes have been deleted");
+})
 
 app.listen(port, () => {
   console.log(`Successfully started server on port ${port}.`);
