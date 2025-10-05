@@ -48,7 +48,7 @@ app.get("/", async (req, res) => {
 
 // POST a new post
 app.post("/submit", (req, res) => {
-  // console.log(req.body);
+  // console.log(req.body);                                  
   let answer = req.body.answer.trim();
   let isCorrect = false;
   if (currentQuestion.capital.toLowerCase() === answer.toLowerCase()) {
@@ -64,10 +64,8 @@ app.post("/submit", (req, res) => {
     totalScore: totalCorrect,
   });
 });
-
 async function nextQuestion() {
   const randomCountry = quiz[Math.floor(Math.random() * quiz.length)];
-
   currentQuestion = randomCountry;
 }
 
